@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { Routes, Route, useLocation, useNavigate } from "react-router";
+import {
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+  Navigate,
+} from "react-router";
 import TopNav from "./components/top-nav";
 import Login from "./pages/login";
 import Register from "./pages/register";
@@ -10,6 +16,7 @@ import AddTask from "./pages/add-task";
 import { taskList } from "./data/tasks";
 import AllTasks from "./pages/all-tasks";
 import CompletedTasks from "./pages/completed-tasks";
+import ProtectedRoute from "./components/protectedRoute";
 
 function App() {
   const [currentUser, setCurrentUser] = useState(() => {
@@ -101,60 +108,77 @@ function App() {
 
           <main className="min-w-0 flex-1">
             <Routes>
-              <Route
-                path="/"
-                element={
-                  <Dashboard
-                    isAuthenticated={isAuthenticated}
-                    currentUser={currentUser}
-                    tasks={tasks}
-                    setTasks={setTasks}
-                    onRequireLogin={handleRequireLogin}
-                  />
-                }
-              />
+              <Route element={<ProtectedRoute currentUser={currentUser} />}>
+                <Route
+                  path="/"
+                  element={
+                    <Dashboard
+                      isAuthenticated={isAuthenticated}
+                      currentUser={currentUser}
+                      tasks={tasks}
+                      setTasks={setTasks}
+                      onRequireLogin={handleRequireLogin}
+                    />
+                  }
+                />
+
+                <Route
+                  path="/addtask"
+                  element={
+                    <AddTask
+                      currentUser={currentUser}
+                      setTasks={setTasks}
+                      onRequireLogin={handleRequireLogin}
+                    />
+                  }
+                />
+
+                <Route
+                  path="/tasks"
+                  element={
+                    <AllTasks
+                      tasks={tasks}
+                      setTasks={setTasks}
+                      currentUser={currentUser}
+                      onRequireLogin={handleRequireLogin}
+                    />
+                  }
+                />
+
+                <Route
+                  path="/completetask"
+                  element={
+                    <CompletedTasks
+                      tasks={tasks}
+                      setTasks={setTasks}
+                      currentUser={currentUser}
+                      onRequireLogin={handleRequireLogin}
+                    />
+                  }
+                />
+              </Route>
 
               <Route
                 path="/login"
-                element={<Login setCurrentUser={handleLogin} />}
-              />
-
-              <Route path="/register" element={<Register />} />
-
-              <Route
-                path="/addtask"
                 element={
-                  <AddTask
-                    currentUser={currentUser}
-                    setTasks={setTasks}
-                    onRequireLogin={handleRequireLogin}
-                  />
+                  isAuthenticated ? (
+                    <Navigate to="/" replace />
+                  ) : (
+                    <Login setCurrentUser={handleLogin} />
+                  )
                 }
               />
 
-              <Route
-                path="/tasks"
-                element={
-                  <AllTasks
-                    tasks={tasks}
-                    setTasks={setTasks}
-                    currentUser={currentUser}
-                    onRequireLogin={handleRequireLogin}
-                  />
-                }
+              <Route path="/register" element={
+                isAuthenticated ? (
+                  <Navigate to="/" replace />
+                ) : (
+                <Register />
+                )
+              } 
               />
 
-              <Route
-                path="/completetask"
-                element={
-                  <CompletedTasks
-                    tasks={tasks}
-                    setTasks={setTasks}
-                    currentUser={currentUser}
-                    onRequireLogin={handleRequireLogin}
-                  />
-                }
-              />
+              <Route path="*"
             </Routes>
           </main>
         </div>

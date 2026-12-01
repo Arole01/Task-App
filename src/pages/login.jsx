@@ -35,7 +35,7 @@ function Login({ setCurrentUser }) {
 
     setCurrentUser(user);
     toast.success("Login successful");
-    navigate("/");
+    navigate("/", { replace: true });
   };
 
   return (

@@ -169,16 +169,12 @@ function App() {
                 }
               />
 
-              <Route path="/register" element={
-                isAuthenticated ? (
-                  <Navigate to="/" replace />
-                ) : (
-                <Register />
-                )
-              } 
+              <Route
+                path="/register"
+                element={
+                  isAuthenticated ? <Navigate to="/" replace /> : <Register />
+                }
               />
-
-              <Route path="*"
             </Routes>
           </main>
         </div>

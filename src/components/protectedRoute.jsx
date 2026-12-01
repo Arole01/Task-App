@@ -1,8 +1,8 @@
-import { Naviagte, Outlet } from "react-router";
+import { Navigate, Outlet } from "react-router";
 
 function ProtectedRoute({ currentUser }) {
   if (!currentUser) {
-    return <Naviagte to="/login" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   return <Outlet />;

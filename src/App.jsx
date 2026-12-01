@@ -16,7 +16,7 @@ import AddTask from "./pages/add-task";
 import { taskList } from "./data/tasks";
 import AllTasks from "./pages/all-tasks";
 import CompletedTasks from "./pages/completed-tasks";
-import ProtectedRoute from "./components/protectedRoute";
+// import ProtectedRoute from "./components/protectedRoute";
 
 function App() {
   const [currentUser, setCurrentUser] = useState(() => {
@@ -108,56 +108,21 @@ function App() {
 
           <main className="min-w-0 flex-1">
             <Routes>
-              <Route element={<ProtectedRoute currentUser={currentUser} />}>
-                <Route
-                  path="/"
-                  element={
-                    <Dashboard
-                      isAuthenticated={isAuthenticated}
-                      currentUser={currentUser}
-                      tasks={tasks}
-                      setTasks={setTasks}
-                      onRequireLogin={handleRequireLogin}
-                    />
-                  }
-                />
+              {/* Dashboard - accessible to guests and logged-in users */}
+              <Route
+                path="/"
+                element={
+                  <Dashboard
+                    isAuthenticated={isAuthenticated}
+                    currentUser={currentUser}
+                    tasks={tasks}
+                    setTasks={setTasks}
+                    onRequireLogin={handleRequireLogin}
+                  />
+                }
+              />
 
-                <Route
-                  path="/addtask"
-                  element={
-                    <AddTask
-                      currentUser={currentUser}
-                      setTasks={setTasks}
-                      onRequireLogin={handleRequireLogin}
-                    />
-                  }
-                />
-
-                <Route
-                  path="/tasks"
-                  element={
-                    <AllTasks
-                      tasks={tasks}
-                      setTasks={setTasks}
-                      currentUser={currentUser}
-                      onRequireLogin={handleRequireLogin}
-                    />
-                  }
-                />
-
-                <Route
-                  path="/completetask"
-                  element={
-                    <CompletedTasks
-                      tasks={tasks}
-                      setTasks={setTasks}
-                      currentUser={currentUser}
-                      onRequireLogin={handleRequireLogin}
-                    />
-                  }
-                />
-              </Route>
-
+              {/* Login */}
               <Route
                 path="/login"
                 element={
@@ -169,12 +134,54 @@ function App() {
                 }
               />
 
+              {/* Register */}
               <Route
                 path="/register"
                 element={
                   isAuthenticated ? <Navigate to="/" replace /> : <Register />
                 }
               />
+
+              {/* Add Task */}
+              <Route
+                path="/addtask"
+                element={
+                  <AddTask
+                    currentUser={currentUser}
+                    setTasks={setTasks}
+                    onRequireLogin={handleRequireLogin}
+                  />
+                }
+              />
+
+              {/* All Tasks */}
+              <Route
+                path="/tasks"
+                element={
+                  <AllTasks
+                    tasks={tasks}
+                    setTasks={setTasks}
+                    currentUser={currentUser}
+                    onRequireLogin={handleRequireLogin}
+                  />
+                }
+              />
+
+              {/* Completed Tasks */}
+              <Route
+                path="/completetask"
+                element={
+                  <CompletedTasks
+                    tasks={tasks}
+                    setTasks={setTasks}
+                    currentUser={currentUser}
+                    onRequireLogin={handleRequireLogin}
+                  />
+                }
+              />
+
+              {/* Unknown URLs */}
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
         </div>
